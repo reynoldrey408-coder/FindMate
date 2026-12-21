@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b3b">
+  <title>FindMate — Find what matters</title>
+  <meta name="description" content="FindMate helps phone owners manage lost-device recovery with clear, owner-authorized location sharing.">
+  <style>
+    :root{--navy:#071b3b;--navy2:#0d2b57;--blue:#2f6bff;--ink:#10213d;--muted:#63718a;--line:#e5ebf4;--bg:#f5f8fd;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+    header{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);position:sticky;top:0;z-index:5}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;color:var(--navy);letter-spacing:-.5px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#3978ff,#1641a8);display:grid;place-items:center;color:white;font-size:20px}
+    nav{display:flex;gap:26px;align-items:center}nav a{color:#52617a;text-decoration:none;font-size:14px;font-weight:600}.navbtn,.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:12px 18px;font-weight:700;text-decoration:none;cursor:pointer}
+    .hero{background:radial-gradient(circle at 80% 20%,#194985 0,transparent 34%),linear-gradient(120deg,#061735,#0b2852);color:white;padding:78px max(5vw,22px) 84px;display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+    .eyebrow{color:#a9c7ff;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(38px,5.5vw,66px);line-height:1.04;letter-spacing:-2.6px;margin:18px 0}.hero p{color:#c4d2e8;line-height:1.7;font-size:17px;max-width:540px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.secondary{border:1px solid #7891b8;color:#fff;text-decoration:none;padding:12px 18px;border-radius:11px;font-weight:700}.hero-note{font-size:12px!important;color:#a9bad4!important;margin-top:18px}
+    .panel{background:white;border:1px solid #dce5f2;border-radius:22px;padding:20px;box-shadow:0 24px 70px #00112e55;color:var(--ink)}.paneltop{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.paneltop strong{font-size:15px}.status{font-size:11px;background:#edf3ff;color:#315db6;padding:7px 10px;border-radius:30px;font-weight:800}
+    .map{height:235px;border-radius:15px;position:relative;overflow:hidden;background-color:#eaf1f9;background-image:linear-gradient(35deg,transparent 47%,#fff 48%,#fff 51%,transparent 52%),linear-gradient(115deg,transparent 42%,#fff 43%,#fff 46%,transparent 47%),linear-gradient(0deg,transparent 48%,#d3e0ee 49%,#d3e0ee 51%,transparent 52%);background-size:120px 95px,150px 110px,100% 100%}
+    .map:before,.map:after{content:"";position:absolute;background:#d5e7dc;border-radius:50%;width:110px;height:75px;left:12%;top:18%;transform:rotate(-20deg)}.map:after{left:auto;right:8%;top:auto;bottom:10%;width:135px;height:65px}
+    .pin{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:42px;height:42px;border:7px solid #dce8ff;border-radius:50% 50% 50% 0;background:#2867ee;rotate:-45deg;box-shadow:0 5px 15px #2455a555}
+    .maplabel{position:absolute;bottom:12px;left:12px;background:white;padding:8px 10px;border-radius:9px;font-size:11px;color:#52617a;box-shadow:0 3px 12px #23344a18}
+    .device{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 4px}.device small{display:block;color:var(--muted);margin-top:4px}.empty{font-size:12px;color:#64738b}
+    .section{padding:68px max(5vw,22px);max-width:1200px;margin:auto}.section h2{font-size:32px;letter-spacing:-1px;margin:0 0 12px;color:var(--navy)}.lead{color:var(--muted);line-height:1.7;max-width:680px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:23px}.ico{width:42px;height:42px;border-radius:13px;background:#edf3ff;color:#2867ee;display:grid;place-items:center;font-size:20px}.card h3{margin:17px 0 8px}.card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+    .notice{background:#edf3ff;border:1px solid #d8e5ff;border-radius:14px;padding:17px 19px;color:#29466f;font-size:13px;line-height:1.6;margin-top:28px}
+    footer{background:#061735;color:#c4d2e8;padding:28px max(5vw,22px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px}
+    @media(max-width:800px){nav a:not(.navbtn){display:none}.hero{grid-template-columns:1fr;padding-top:55px}.cards{grid-template-columns:1fr}.panel{max-width:560px}.hero h1{letter-spacing:-1.5px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">⌖</span> FindMate</div>
+  <nav><a href="#how">How it works</a><a href="#safety">Safety</a><a class="navbtn" href="#start">Get started</a></nav>
+</header>
+<main>
+  <section class="hero" id="start">
+    <div>
+      <div class="eyebrow">Your device. Your control.</div>
+      <h1>Stay connected to what matters.</h1>
+      <p>FindMate is a simple place to manage your devices and coordinate a safe, owner-authorized recovery when a phone goes missing.</p>
+      <div class="actions"><a class="primary" href="#how">Explore FindMate</a><a class="secondary" href="#safety">How location works</a></div>
+      <p class="hero-note">Privacy-first by design. Location access always requires permission from the device owner.</p>
+    </div>
+    <div class="panel">
+      <div class="paneltop"><strong>Device overview</strong><span class="status">DEMO PREVIEW</span></div>
+      <div class="map"><span class="pin"></span><span class="maplabel">Map preview · No live device location</span></div>
+      <div class="device"><div><strong>My devices</strong><small>Connect a device to get started</small></div><span class="empty">0 connected</span></div>
+    </div>
+  </section>
+  <section class="section" id="how">
+    <h2>A clearer way to manage device recovery.</h2>
+    <p class="lead">FindMate is being built around clear ownership, permission-based location sharing and transparent recovery steps.</p>
+    <div class="cards">
+      <article class="card"><div class="ico">⌕</div><h3>Manage devices</h3><p>Keep your enrolled devices organized in one place and see their connection status.</p></article>
+      <article class="card"><div class="ico">⌖</div><h3>Authorized location</h3><p>View location only when a supported device or service has shared it with the owner's permission.</p></article>
+      <article class="card"><div class="ico">♧</div><h3>Safer recovery</h3><p>Coordinate next steps without exposing private information or encouraging anyone to confront a suspected thief.</p></article>
+    </div>
+    <div class="notice" id="safety"><strong>Important:</strong> A phone number, IMEI or Gmail address alone cannot provide a phone's live GPS location through a website. Location requires a legitimate service such as Google's Find Hub, or a FindMate companion app installed on the phone with location permission. This preview does not track devices or show live locations.</div>
+  </section>
+</main>
+<footer><strong>FindMate</strong><span>© 2026 FindMate. Built with privacy and owner control in mind.</span></footer>
+</body>
+</html>
